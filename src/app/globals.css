@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-graphite: #0f1115;
+  --color-graphite-soft: #161a22;
+  --color-graphite-line: #28303d;
+  --color-stone-bg: #f1efea;
+  --color-stone-panel: #e6e2da;
+  --color-stone-line: #cfc8bc;
+  --color-ink: #12151c;
+  --color-ink-muted: #4b5260;
+  --color-cyan-bright: #22d3ee;
+  --color-cyan-deep: #0e7490;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-stone-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-deep);
+    outline-offset: 2px;
+  }
+
+  .dark-surface :focus-visible {
+    outline-color: var(--color-cyan-bright);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
