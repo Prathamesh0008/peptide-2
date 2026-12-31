@@ -30,16 +30,16 @@ export default async function AdminPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-red-700">
           403 · Admin role required
         </p>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-ink">
+        <h1 className="mt-4 font-display text-2xl font-semibold text-ink">
           Restricted workspace
         </h1>
-        <p className="mt-3 text-sm text-ink-muted">
+        <p className="mt-4 text-base text-ink-muted">
           Signed in as <strong>{user.email}</strong> (customer role). Create a local admin account using{" "}
           <code className="font-mono">npm.cmd run create-admin</code>.
         </p>
         <Link
           href="/account"
-          className="mt-6 inline-block bg-graphite px-5 py-2.5 text-sm font-semibold text-stone-bg"
+          className="mt-6 inline-block bg-graphite px-6 py-2 text-base font-semibold text-stone-bg"
         >
           Back to account
         </Link>
@@ -54,10 +54,10 @@ export default async function AdminPage() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-deep">
           Role-Protected Demo Desk
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold text-ink">
+        <h1 className="mt-2 font-display text-2xl font-semibold text-ink">
           Kova Lab Admin Console
         </h1>
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-base text-ink-muted">
           Changes persist directly to <code className="font-mono">data/kova-lab.sqlite</code> and appear immediately on the storefront.
         </p>
       </div>

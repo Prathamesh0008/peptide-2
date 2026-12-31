@@ -187,21 +187,21 @@ export function CheckoutClient({
 
     return (
       <div className="space-y-6 border border-stone-line bg-white p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-line pb-5">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-line pb-6">
           <div>
-            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-cyan-deep">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-cyan-deep">
               <CheckCircle2 className="h-4 w-4" />
               {order.duplicate ? "Existing order returned (idempotent)" : "Demo Order Recorded"}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ink tabular-nums">
+            <h2 className="mt-2 font-display text-2xl font-semibold text-ink tabular-nums">
               {order.orderNumber}
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">
-            <span className="border border-stone-line bg-stone-bg px-3 py-1 font-mono text-xs font-semibold uppercase">
+            <span className="border border-stone-line bg-stone-bg px-4 py-1 font-mono text-xs font-semibold uppercase">
               Payment: {order.paymentStatus}
             </span>
-            <span className="bg-graphite px-3 py-1 font-mono text-xs font-semibold uppercase text-cyan-bright">
+            <span className="bg-graphite px-4 py-1 font-mono text-xs font-semibold uppercase text-cyan-bright">
               Fulfilment: {order.fulfilmentStatus}
             </span>
           </div>
@@ -212,21 +212,21 @@ export function CheckoutClient({
             <p className="font-semibold text-ink">
               Save your guest tracking token (shown once on creation):
             </p>
-            <p className="mt-1 break-all font-mono text-sm font-semibold text-cyan-deep">
+            <p className="mt-1 break-all font-mono text-base font-semibold text-cyan-deep">
               {order.guestTrackingToken}
             </p>
           </div>
         ) : null}
 
         {order.paymentMethod === "demo_online" && order.paymentStatus !== "paid" ? (
-          <div className="border border-amber-700/30 bg-amber-50 p-5">
-            <h3 className="font-display text-lg font-semibold text-amber-950">
+          <div className="border border-amber-700/30 bg-amber-50 p-6">
+            <h3 className="font-display text-base font-semibold text-amber-950">
               Local Payment Simulator (no real money or card data)
             </h3>
             <p className="mt-1 text-xs text-amber-900/80">
               Choose an outcome to exercise payment state transitions, retry behaviour and cart recovery against SQLite.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={simBusy}
@@ -253,16 +253,16 @@ export function CheckoutClient({
               </button>
             </div>
             {simMessage ? (
-              <p role="status" className="mt-3 text-sm font-medium text-ink">
+              <p role="status" className="mt-4 text-base font-medium text-ink">
                 {simMessage}
               </p>
             ) : null}
           </div>
         ) : null}
 
-        <ul className="divide-y divide-stone-line text-sm">
+        <ul className="divide-y divide-stone-line text-base">
           {order.totals.lines.map((line) => (
-            <li key={line.variantId} className="flex justify-between gap-4 py-2.5">
+            <li key={line.variantId} className="flex justify-between gap-4 py-2">
               <span>
                 {line.productName} ({line.variantLabel}) × {line.qty}
               </span>
@@ -273,7 +273,7 @@ export function CheckoutClient({
           ))}
         </ul>
 
-        <dl className="space-y-1.5 border-t border-stone-line pt-4 text-sm">
+        <dl className="space-y-1.5 border-t border-stone-line pt-4 text-base">
           <div className="flex justify-between text-ink-muted">
             <dt>Subtotal</dt>
             <dd className="tabular-nums">{formatInr(order.totals.subtotalPaise)}</dd>
@@ -302,16 +302,16 @@ export function CheckoutClient({
           </div>
         </dl>
 
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="flex flex-wrap gap-4 pt-2">
           <Link
             href={trackHref}
-            className="bg-graphite px-5 py-2.5 text-sm font-semibold text-cyan-bright hover:bg-graphite-soft"
+            className="bg-graphite px-6 py-2 text-base font-semibold text-cyan-bright hover:bg-graphite-soft"
           >
             Track this order
           </Link>
           <Link
             href="/shop"
-            className="border border-stone-line bg-stone-bg px-5 py-2.5 text-sm font-medium text-ink hover:border-graphite"
+            className="border border-stone-line bg-stone-bg px-6 py-2 text-base font-medium text-ink hover:border-graphite"
           >
             Continue browsing
           </Link>
@@ -320,7 +320,7 @@ export function CheckoutClient({
     );
   }
 
-  if (!hydrated) return <p className="py-10 text-sm text-ink-muted">Loading checkout…</p>;
+  if (!hydrated) return <p className="py-10 text-base text-ink-muted">Loading checkout…</p>;
 
   if (items.length === 0) {
     return (
@@ -328,12 +328,12 @@ export function CheckoutClient({
         <h2 className="font-display text-2xl font-semibold text-ink">
           No items ready for checkout
         </h2>
-        <p className="mt-2 text-sm text-ink-muted">
+        <p className="mt-2 text-base text-ink-muted">
           Add at least one pack variant to your cart before opening checkout.
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-block bg-graphite px-6 py-3 text-sm font-semibold text-cyan-bright"
+          className="mt-6 inline-block bg-graphite px-6 py-4 text-base font-semibold text-cyan-bright"
         >
           Browse catalogue
         </Link>
@@ -358,7 +358,7 @@ export function CheckoutClient({
                 required
                 value={address.fullName}
                 onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div>
@@ -371,7 +371,7 @@ export function CheckoutClient({
                 required
                 value={address.email}
                 onChange={(e) => setAddress({ ...address, email: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div>
@@ -384,7 +384,7 @@ export function CheckoutClient({
                 value={address.phone}
                 onChange={(e) => setAddress({ ...address, phone: e.target.value })}
                 placeholder="9876543210"
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div>
@@ -395,7 +395,7 @@ export function CheckoutClient({
                 id="co-inst"
                 value={address.institution}
                 onChange={(e) => setAddress({ ...address, institution: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div className="sm:col-span-2">
@@ -407,7 +407,7 @@ export function CheckoutClient({
                 required
                 value={address.line1}
                 onChange={(e) => setAddress({ ...address, line1: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div className="sm:col-span-2">
@@ -418,7 +418,7 @@ export function CheckoutClient({
                 id="co-line2"
                 value={address.line2}
                 onChange={(e) => setAddress({ ...address, line2: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div>
@@ -430,7 +430,7 @@ export function CheckoutClient({
                 required
                 value={address.city}
                 onChange={(e) => setAddress({ ...address, city: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
             <div>
@@ -441,7 +441,7 @@ export function CheckoutClient({
                 id="co-state"
                 value={address.state}
                 onChange={(e) => setAddress({ ...address, state: e.target.value })}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               >
                 {INDIAN_STATES.map((st) => (
                   <option key={st} value={st}>
@@ -462,7 +462,7 @@ export function CheckoutClient({
                 value={address.pinCode}
                 onChange={(e) => setAddress({ ...address, pinCode: e.target.value })}
                 placeholder="560001"
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 font-mono text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 font-mono text-base"
               />
             </div>
             <div>
@@ -473,7 +473,7 @@ export function CheckoutClient({
                 id="co-notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1.5 w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+                className="mt-2 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
               />
             </div>
           </div>
@@ -483,10 +483,10 @@ export function CheckoutClient({
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
             2. Payment Mode (No card details collected)
           </h2>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {demoEnabled ? (
               <label
-                className={`flex cursor-pointer items-start gap-3 border p-4 ${
+                className={`flex cursor-pointer items-start gap-4 border p-4 ${
                   paymentMethod === "demo_online"
                     ? "border-graphite bg-stone-bg"
                     : "border-stone-line bg-white"
@@ -500,7 +500,7 @@ export function CheckoutClient({
                   className="mt-1 accent-cyan-deep"
                 />
                 <span>
-                  <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  <span className="flex items-center gap-2 text-base font-semibold text-ink">
                     <CreditCard className="h-4 w-4 text-cyan-deep" />
                     Local payment simulator
                   </span>
@@ -513,7 +513,7 @@ export function CheckoutClient({
 
             {codEnabled ? (
               <label
-                className={`flex cursor-pointer items-start gap-3 border p-4 ${
+                className={`flex cursor-pointer items-start gap-4 border p-4 ${
                   paymentMethod === "cod"
                     ? "border-graphite bg-stone-bg"
                     : "border-stone-line bg-white"
@@ -527,7 +527,7 @@ export function CheckoutClient({
                   className="mt-1 accent-cyan-deep"
                 />
                 <span>
-                  <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  <span className="flex items-center gap-2 text-base font-semibold text-ink">
                     <Truck className="h-4 w-4 text-cyan-deep" />
                     Test Cash on Delivery
                   </span>
@@ -539,7 +539,7 @@ export function CheckoutClient({
             ) : null}
           </div>
 
-          <label className="mt-5 flex cursor-pointer items-start gap-2.5 text-xs text-ink-muted">
+          <label className="mt-6 flex cursor-pointer items-start gap-2 text-xs text-ink-muted">
             <input
               type="checkbox"
               required
@@ -554,7 +554,7 @@ export function CheckoutClient({
         </div>
 
         {error ? (
-          <div role="alert" className="border border-red-700/35 bg-red-50 p-4 text-sm text-red-900">
+          <div role="alert" className="border border-red-700/35 bg-red-50 p-4 text-base text-red-900">
             {error}
           </div>
         ) : null}
@@ -565,9 +565,9 @@ export function CheckoutClient({
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
             Review Items ({items.reduce((s, i) => s + i.qty, 0)})
           </h2>
-          <ul className="mt-4 divide-y divide-stone-line text-sm">
+          <ul className="mt-4 divide-y divide-stone-line text-base">
             {items.map((item) => (
-              <li key={item.variantId} className="flex justify-between gap-3 py-2.5">
+              <li key={item.variantId} className="flex justify-between gap-4 py-2">
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{item.productName}</p>
                   <p className="text-xs text-ink-muted">
@@ -582,7 +582,7 @@ export function CheckoutClient({
           </ul>
 
           {totals ? (
-            <dl className="mt-4 space-y-2 border-t border-stone-line pt-4 text-sm">
+            <dl className="mt-4 space-y-2 border-t border-stone-line pt-4 text-base">
               <div className="flex justify-between text-ink-muted">
                 <dt>Subtotal</dt>
                 <dd className="tabular-nums">{formatInr(totals.subtotalPaise)}</dd>
@@ -609,7 +609,7 @@ export function CheckoutClient({
                 <dt>Included GST (18% sample)</dt>
                 <dd className="tabular-nums">{formatInr(totals.taxIncludedPaise)}</dd>
               </div>
-              <div className="flex justify-between border-t border-stone-line pt-3 text-base font-semibold">
+              <div className="flex justify-between border-t border-stone-line pt-4 text-base font-semibold">
                 <dt>Total (server verified)</dt>
                 <dd className="font-display text-2xl tabular-nums">
                   {formatInr(totals.totalPaise)}
@@ -621,7 +621,7 @@ export function CheckoutClient({
           <button
             type="submit"
             disabled={busy || (!demoEnabled && !codEnabled)}
-            className="mt-6 w-full bg-graphite px-5 py-3.5 text-sm font-semibold text-cyan-bright transition-colors hover:bg-graphite-soft disabled:opacity-60"
+            className="mt-6 w-full bg-graphite px-6 py-4 text-base font-semibold text-cyan-bright transition-colors hover:bg-graphite-soft disabled:opacity-60"
           >
             {busy
               ? "Saving order…"

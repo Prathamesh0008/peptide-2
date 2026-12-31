@@ -254,7 +254,7 @@ export function StoreProviders({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 z-[90] -translate-x-1/2 border border-cyan-bright/40 bg-graphite px-4 py-2.5 text-sm font-medium text-stone-bg shadow-lg"
+          className="fixed bottom-4 left-1/2 z-[90] -translate-x-1/2 border border-cyan-bright/40 bg-graphite px-4 py-2 text-base font-medium text-stone-bg shadow-lg"
         >
           {toast}
         </div>

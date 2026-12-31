@@ -102,7 +102,7 @@ export function ProductDetailView({
             />
           </div>
           {product.gallery.length > 1 ? (
-            <div className="mt-3 grid grid-cols-4 gap-3">
+            <div className="mt-4 grid grid-cols-4 gap-4">
               {product.gallery.map((img, i) => (
                 <button
                   key={img}
@@ -129,7 +129,7 @@ export function ProductDetailView({
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-deep">
                 {product.shortCode} · {product.categoryName}
               </p>
-              <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              <h1 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink sm:text-5xl">
                 {product.name}
               </h1>
             </div>
@@ -148,18 +148,18 @@ export function ProductDetailView({
             </button>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-base">
             {product.description}
           </p>
 
-          <div className="mt-6 border border-stone-line bg-white p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-3xl font-semibold tabular-nums text-ink">
+          <div className="mt-6 border border-stone-line bg-white p-6 sm:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4">
+                <span className="font-display text-2xl font-semibold tabular-nums text-ink">
                   {formatInr(variant.pricePaise)}
                 </span>
                 {variant.compareAtPaise && variant.compareAtPaise > variant.pricePaise ? (
-                  <span className="text-sm text-ink-muted line-through tabular-nums">
+                  <span className="text-base text-ink-muted line-through tabular-nums">
                     {formatInr(variant.compareAtPaise)}
                   </span>
                 ) : null}
@@ -186,11 +186,11 @@ export function ProductDetailView({
             </p>
 
             {/* Variant selector */}
-            <div className="mt-5">
+            <div className="mt-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
                 Select pack variant
               </p>
-              <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {product.variants.map((v) => {
                   const active = v.id === variant.id;
                   const oos = v.stockQty === 0;
@@ -204,7 +204,7 @@ export function ProductDetailView({
                         setQty(1);
                         setRestockState({ kind: "idle", msg: "" });
                       }}
-                      className={`border p-3 text-left transition-colors ${
+                      className={`border p-4 text-left transition-colors ${
                         active
                           ? "border-graphite bg-graphite text-stone-bg"
                           : oos
@@ -212,7 +212,7 @@ export function ProductDetailView({
                             : "border-stone-line bg-stone-bg text-ink hover:border-graphite"
                       }`}
                     >
-                      <span className="block text-sm font-semibold">{v.label}</span>
+                      <span className="block text-base font-semibold">{v.label}</span>
                       <span
                         className={`mt-0.5 block text-xs tabular-nums ${
                           active ? "text-cyan-bright" : "text-ink-muted"
@@ -227,7 +227,7 @@ export function ProductDetailView({
             </div>
 
             {/* Volume tier guide */}
-            <div className="mt-5 border-t border-stone-line pt-4">
+            <div className="mt-6 border-t border-stone-line pt-4">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
                 Pack volume tiers (demo)
               </p>
@@ -235,14 +235,14 @@ export function ProductDetailView({
                 {siteConfig.pricing.volumeTiers.map((t) => (
                   <div
                     key={t.minQty}
-                    className={`border px-2.5 py-2 text-center text-xs ${
+                    className={`border px-2 py-2 text-center text-xs ${
                       tier.minQty === t.minQty
                         ? "border-cyan-deep bg-cyan-deep/10 font-semibold text-ink"
                         : "border-stone-line bg-stone-bg text-ink-muted"
                     }`}
                   >
                     <span className="block tabular-nums">{t.minQty}+ qty</span>
-                    <span className="font-mono text-[11px]">
+                    <span className="font-mono text-xs">
                       {t.discountPercent === 0 ? "Standard" : `-${t.discountPercent}%`}
                     </span>
                   </div>
@@ -262,7 +262,7 @@ export function ProductDetailView({
                 <p className="mt-1 text-xs text-amber-900/80">
                   Purchase is blocked while stock is zero. Enter an email to log a demo restock alert in SQLite & local outbox.
                 </p>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   <label htmlFor="restock-email" className="sr-only">
                     Email for restock alert
                   </label>
@@ -273,7 +273,7 @@ export function ProductDetailView({
                     value={restockEmail}
                     onChange={(e) => setRestockEmail(e.target.value)}
                     placeholder="research@example.com"
-                    className="flex-1 border border-stone-line bg-white px-3 py-2 text-sm text-ink"
+                    className="flex-1 border border-stone-line bg-white px-4 py-2 text-base text-ink"
                   />
                   <button
                     type="submit"
@@ -295,24 +295,24 @@ export function ProductDetailView({
                 ) : null}
               </form>
             ) : (
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <div className="inline-flex items-center border border-stone-line bg-stone-bg">
                   <button
                     type="button"
                     onClick={() => setQty((n) => Math.max(1, n - 1))}
                     aria-label="Decrease quantity"
-                    className="p-3 text-ink hover:bg-stone-panel"
+                    className="p-4 text-ink hover:bg-stone-panel"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
-                  <span className="min-w-[2.5rem] text-center text-sm font-semibold tabular-nums">
+                  <span className="min-w-[2.5rem] text-center text-base font-semibold tabular-nums">
                     {qty}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQty((n) => Math.min(variant.stockQty, n + 1))}
                     aria-label="Increase quantity"
-                    className="p-3 text-ink hover:bg-stone-panel"
+                    className="p-4 text-ink hover:bg-stone-panel"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -320,7 +320,7 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="flex-1 bg-graphite px-6 py-3.5 text-sm font-semibold text-cyan-bright transition-colors hover:bg-graphite-soft"
+                  className="flex-1 bg-graphite px-6 py-4 text-base font-semibold text-cyan-bright transition-colors hover:bg-graphite-soft"
                 >
                   Add {qty} to cart · <span className="tabular-nums">{formatInr(lineTotal)}</span>
                 </button>
@@ -329,20 +329,20 @@ export function ProductDetailView({
           </div>
 
           {/* Batch documentation card */}
-          <div className="mt-6 border border-stone-line bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-6 border border-stone-line bg-white p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
                   Batch Documentation (Sample)
                 </p>
-                <p className="mt-1 font-mono text-sm font-semibold text-ink">
+                <p className="mt-1 font-mono text-base font-semibold text-ink">
                   {product.document?.batchCode || product.batchCode || "No linked batch yet"}
                 </p>
               </div>
               {product.document?.status === "available" ? (
                 <a
                   href={`/api/documents/${product.document.id}/pdf`}
-                  className="inline-flex items-center gap-2 border border-graphite bg-stone-bg px-3.5 py-2 text-xs font-semibold text-ink hover:bg-graphite hover:text-cyan-bright"
+                  className="inline-flex items-center gap-2 border border-graphite bg-stone-bg px-4 py-2 text-xs font-semibold text-ink hover:bg-graphite hover:text-cyan-bright"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Download Sample PDF
@@ -352,14 +352,14 @@ export function ProductDetailView({
                   href={`/lab-results?request=${encodeURIComponent(
                     product.batchCode || product.shortCode
                   )}#request`}
-                  className="inline-flex items-center gap-2 border border-amber-700/40 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 hover:border-amber-700"
+                  className="inline-flex items-center gap-2 border border-amber-700/40 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-900 hover:border-amber-700"
                 >
                   <FileWarning className="h-3.5 w-3.5" aria-hidden="true" />
                   Request batch PDF
                 </Link>
               )}
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+            <p className="mt-4 text-xs leading-relaxed text-ink-muted">
               {product.document?.status === "available"
                 ? `Sample field: ${product.document.purityDemoValue} · Issued ${product.document.issuedDate}. Watermarked synthetic record only.`
                 : "No downloadable sample PDF is currently available for this demo item."}
@@ -367,13 +367,13 @@ export function ProductDetailView({
           </div>
 
           {/* Specs */}
-          <div className="mt-6 border border-stone-line bg-white p-5">
+          <div className="mt-6 border border-stone-line bg-white p-6">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
               Specifications (Demo)
             </h2>
-            <dl className="mt-3 divide-y divide-stone-line text-sm">
+            <dl className="mt-4 divide-y divide-stone-line text-base">
               {Object.entries(product.specs).map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-2.5">
+                <div key={k} className="flex justify-between gap-4 py-2">
                   <dt className="text-ink-muted">{k}</dt>
                   <dd className="text-right font-medium text-ink">{v}</dd>
                 </div>
@@ -390,7 +390,7 @@ export function ProductDetailView({
             <h2 className="font-display text-2xl font-semibold text-ink">
               Related reference packs
             </h2>
-            <Link href="/shop" className="text-sm font-medium text-cyan-deep underline underline-offset-4">
+            <Link href="/shop" className="text-base font-medium text-cyan-deep underline underline-offset-4">
               View all
             </Link>
           </div>
@@ -404,9 +404,9 @@ export function ProductDetailView({
 
       {/* Mobile purchase bar — sits safely inside normal page bottom offset without covering text */}
       {!soldOut ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-graphite-line bg-graphite px-4 py-3 text-stone-bg lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-graphite-line bg-graphite px-4 py-4 text-stone-bg lg:hidden">
           <div>
-            <p className="text-[11px] text-stone-bg/70">{variant.label}</p>
+            <p className="text-xs text-stone-bg/70">{variant.label}</p>
             <p className="font-display text-base font-semibold tabular-nums">
               {formatInr(lineTotal)}
             </p>
@@ -414,7 +414,7 @@ export function ProductDetailView({
           <button
             type="button"
             onClick={handleAdd}
-            className="bg-cyan-bright px-5 py-2.5 text-xs font-semibold text-graphite"
+            className="bg-cyan-bright px-6 py-2 text-xs font-semibold text-graphite"
           >
             Add {qty} to cart
           </button>

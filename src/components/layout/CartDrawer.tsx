@@ -44,12 +44,12 @@ export function CartDrawer() {
         aria-label="Shopping cart"
         className="flex h-full w-full max-w-md flex-col border-l border-stone-line bg-stone-bg shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-stone-line bg-graphite px-5 py-4 text-stone-bg">
+        <div className="flex items-center justify-between border-b border-stone-line bg-graphite px-6 py-4 text-stone-bg">
           <div>
             <h2 className="font-display text-base font-semibold tracking-wide">
               Your Cart ({itemCount})
             </h2>
-            <p className="font-mono text-[11px] text-cyan-bright">
+            <p className="font-mono text-xs text-cyan-bright">
               FICTIONAL DEMO TOTALS · INR
             </p>
           </div>
@@ -64,19 +64,19 @@ export function CartDrawer() {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto px-6 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <p className="font-display text-lg font-medium text-ink">
+              <p className="font-display text-base font-medium text-ink">
                 No packs added yet
               </p>
-              <p className="mt-2 max-w-xs text-sm text-ink-muted">
+              <p className="mt-2 max-w-xs text-base text-ink-muted">
                 Choose a reference pack and select a variant to estimate INR totals and volume tiers.
               </p>
               <Link
                 href="/shop"
                 onClick={() => setCartOpen(false)}
-                className="mt-6 bg-graphite px-5 py-2.5 text-sm font-medium text-stone-bg hover:bg-graphite-soft"
+                className="mt-6 bg-graphite px-6 py-2 text-base font-medium text-stone-bg hover:bg-graphite-soft"
               >
                 Explore catalogue
               </Link>
@@ -99,7 +99,7 @@ export function CartDrawer() {
                       <Link
                         href={`/products/${item.productSlug}`}
                         onClick={() => setCartOpen(false)}
-                        className="truncate text-sm font-semibold text-ink hover:text-cyan-deep"
+                        className="truncate text-base font-semibold text-ink hover:text-cyan-deep"
                       >
                         {item.productName}
                       </Link>
@@ -115,13 +115,13 @@ export function CartDrawer() {
                     <p className="text-xs text-ink-muted">
                       {item.variantLabel} · <span className="font-mono">{item.sku}</span>
                     </p>
-                    <div className="mt-auto flex items-center justify-between pt-3">
+                    <div className="mt-auto flex items-center justify-between pt-4">
                       <div className="inline-flex items-center border border-stone-line bg-white">
                         <button
                           type="button"
                           onClick={() => updateQty(item.variantId, item.qty - 1)}
                           aria-label={`Decrease quantity for ${item.productName}`}
-                          className="p-1.5 text-ink hover:bg-stone-panel"
+                          className="p-2 text-ink hover:bg-stone-panel"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -132,12 +132,12 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => updateQty(item.variantId, item.qty + 1)}
                           aria-label={`Increase quantity for ${item.productName}`}
-                          className="p-1.5 text-ink hover:bg-stone-panel"
+                          className="p-2 text-ink hover:bg-stone-panel"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <span className="text-sm font-semibold tabular-nums text-ink">
+                      <span className="text-base font-semibold tabular-nums text-ink">
                         {formatInr(item.unitPricePaise * item.qty)}
                       </span>
                     </div>
@@ -149,28 +149,28 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 ? (
-          <div className="border-t border-stone-line bg-white p-5">
-            <div className="flex items-center justify-between text-sm">
+          <div className="border-t border-stone-line bg-white p-6">
+            <div className="flex items-center justify-between text-base">
               <span className="text-ink-muted">Estimated subtotal (before tier discounts)</span>
-              <span className="font-display text-lg font-semibold tabular-nums text-ink">
+              <span className="font-display text-base font-semibold tabular-nums text-ink">
                 {formatInr(subtotalPaise)}
               </span>
             </div>
             <p className="mt-1 text-xs text-ink-muted">
               Exact discounts, GST share and shipping are recalculated on the server at cart & checkout.
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
+            <div className="mt-4 grid grid-cols-2 gap-2">
               <Link
                 href="/cart"
                 onClick={() => setCartOpen(false)}
-                className="border border-stone-line bg-stone-bg px-4 py-2.5 text-center text-sm font-medium text-ink hover:border-graphite"
+                className="border border-stone-line bg-stone-bg px-4 py-2 text-center text-base font-medium text-ink hover:border-graphite"
               >
                 View cart
               </Link>
               <Link
                 href="/checkout"
                 onClick={() => setCartOpen(false)}
-                className="bg-graphite px-4 py-2.5 text-center text-sm font-semibold text-cyan-bright hover:bg-graphite-soft"
+                className="bg-graphite px-4 py-2 text-center text-base font-semibold text-cyan-bright hover:bg-graphite-soft"
               >
                 Checkout
               </Link>

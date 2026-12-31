@@ -61,9 +61,9 @@ export function AccountDashboard({
           <h2 className="mt-1 font-display text-2xl font-semibold text-ink">
             {initialUser.name}
           </h2>
-          <p className="text-sm text-ink-muted">{initialUser.email}</p>
+          <p className="text-base text-ink-muted">{initialUser.email}</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-4">
           {initialUser.role === "admin" ? (
             <Link
               href="/admin"
@@ -99,7 +99,7 @@ export function AccountDashboard({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full border border-stone-line bg-stone-bg px-3 py-2 text-sm"
+              className="mt-1 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
             />
           </div>
           <div>
@@ -110,7 +110,7 @@ export function AccountDashboard({
               id="prof-phone"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-1 w-full border border-stone-line bg-stone-bg px-3 py-2 text-sm"
+              className="mt-1 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
             />
           </div>
           <div>
@@ -121,13 +121,13 @@ export function AccountDashboard({
               id="prof-inst"
               value={institution}
               onChange={(e) => setInstitution(e.target.value)}
-              className="mt-1 w-full border border-stone-line bg-stone-bg px-3 py-2 text-sm"
+              className="mt-1 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="bg-graphite px-5 py-2.5 text-xs font-semibold text-stone-bg hover:bg-graphite-soft"
+            className="bg-graphite px-6 py-2 text-xs font-semibold text-stone-bg hover:bg-graphite-soft"
           >
             {busy ? "Saving…" : "Save profile"}
           </button>
@@ -143,7 +143,7 @@ export function AccountDashboard({
             Order History ({orders.length})
           </h3>
           {orders.length === 0 ? (
-            <p className="mt-4 text-sm text-ink-muted">
+            <p className="mt-4 text-base text-ink-muted">
               No demo orders placed under this account yet.
             </p>
           ) : (
@@ -151,7 +151,7 @@ export function AccountDashboard({
               {orders.map((ord) => (
                 <li key={ord.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
                   <div>
-                    <p className="font-mono text-sm font-semibold text-ink">
+                    <p className="font-mono text-base font-semibold text-ink">
                       {ord.orderNumber}
                     </p>
                     <p className="text-xs text-ink-muted">

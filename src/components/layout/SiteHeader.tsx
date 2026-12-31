@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import {
-  Bookmark,
-  Menu,
-  Search,
-  ShoppingBag,
-  User,
-  X,
-} from "lucide-react";
+import { Bookmark, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProviders";
 import { siteConfig } from "@/config/site";
 import { CartDrawer } from "./CartDrawer";
@@ -36,71 +29,39 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="dark-surface bg-graphite-soft border-b border-graphite-line text-stone-bg/90">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5 text-[11px] sm:px-6 lg:px-8">
-          <span className="font-mono tracking-[0.14em] text-cyan-bright truncate">
+      <div className="bg-graphite text-white">
+        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <span className="font-mono text-xs uppercase tracking-widest truncate">
             {siteConfig.demoBadge}
           </span>
-          <span className="hidden text-stone-bg/70 sm:inline">
-            INR pricing · Local simulator · No real shipments
+          <span className="hidden text-xs text-white/75 md:inline">
+            INR Pricing · Watermarked Sample PDFs · Demo Mode
           </span>
         </div>
       </div>
 
-      <header className="dark-surface sticky top-0 z-50 border-b border-graphite-line bg-graphite text-stone-bg">
+      <header className="glass-nav sticky top-0 z-50">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2.5 text-stone-bg"
-            aria-label={`${siteConfig.name} home`}
-          >
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 36 36"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect
-                x="2"
-                y="2"
-                width="32"
-                height="32"
-                rx="6"
-                fill="#0F1115"
-                stroke="#22D3EE"
-                strokeWidth="2"
-              />
-              <path
-                d="M11 10V26M11 18L23 10M15 15.5L23.5 26"
-                stroke="#F1EFEA"
-                strokeWidth="2.5"
-                strokeLinecap="square"
-              />
-              <circle cx="25" cy="10" r="2.2" fill="#22D3EE" />
-            </svg>
-            <span className="font-display text-sm font-bold tracking-[0.18em] sm:text-base">
+          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`${siteConfig.name} home`}>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cobalt text-base font-bold text-white shadow-sm">
+              K
+            </span>
+            <span className="font-display text-base font-bold tracking-widest text-ink">
               {siteConfig.wordmark}
             </span>
           </Link>
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-6 lg:flex"
-          >
+          <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
+            <Link href="/" className={`text-base font-medium transition-colors ${pathname === "/" ? "text-cobalt" : "text-ink-muted hover:text-ink"}`}>
+              Home
+            </Link>
             {siteConfig.nav.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors ${
-                    active
-                      ? "text-cyan-bright"
-                      : "text-stone-bg/80 hover:text-stone-bg"
-                  }`}
+                  className={`text-base font-medium transition-colors ${active ? "text-cobalt" : "text-ink-muted hover:text-ink"}`}
                 >
                   {item.label}
                 </Link>
@@ -108,38 +69,26 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2">
-            <Link
-              href="/search"
-              aria-label="Search catalogue"
-              className="flex h-10 w-10 items-center justify-center text-stone-bg/85 transition-colors hover:text-cyan-bright"
-            >
-              <Search className="h-[18px] w-[18px]" />
+          <div className="flex items-center gap-2">
+            <Link href="/search" aria-label="Search catalogue" className="glass-pill flex h-10 w-10 items-center justify-center rounded-full text-ink hover:border-cobalt hover:text-cobalt">
+              <Search className="h-4 w-4" />
             </Link>
-            <Link
-              href="/saved"
-              aria-label={`Saved packs (${savedSlugs.length})`}
-              className="relative hidden h-10 w-10 items-center justify-center text-stone-bg/85 transition-colors hover:text-cyan-bright sm:flex"
-            >
-              <Bookmark className="h-[18px] w-[18px]" />
+            <Link href="/saved" aria-label={`Saved packs (${savedSlugs.length})`} className="glass-pill relative hidden h-10 w-10 items-center justify-center rounded-full text-ink hover:border-cobalt hover:text-cobalt sm:flex">
+              <Bookmark className="h-4 w-4" />
               {savedSlugs.length > 0 ? (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center bg-cyan-bright px-1 text-[10px] font-bold text-graphite tabular-nums">
+                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-cobalt px-1 text-xs font-bold text-white tabular-nums">
                   {savedSlugs.length}
                 </span>
               ) : null}
             </Link>
-            <Link
-              href={user ? "/account" : "/account/login"}
-              aria-label={user ? "Account" : "Sign in"}
-              className="hidden h-10 w-10 items-center justify-center text-stone-bg/85 transition-colors hover:text-cyan-bright sm:flex"
-            >
-              <User className="h-[18px] w-[18px]" />
+            <Link href={user ? "/account" : "/account/login"} aria-label={user ? "Account" : "Sign in"} className="glass-pill hidden h-10 w-10 items-center justify-center rounded-full text-ink hover:border-cobalt hover:text-cobalt sm:flex">
+              <User className="h-4 w-4" />
             </Link>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Open cart with ${itemCount} item(s)`}
-              className="inline-flex h-10 items-center gap-2 border border-graphite-line bg-graphite-soft px-3 text-xs font-semibold text-stone-bg transition-colors hover:border-cyan-bright hover:text-cyan-bright"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-graphite px-4 text-xs font-semibold text-white transition-colors hover:bg-cobalt"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span className="tabular-nums">{itemCount}</span>
@@ -151,9 +100,9 @@ export function SiteHeader() {
               aria-controls="kova-mobile-menu"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               onClick={() => setOpenAtPath((cur) => (cur === pathname ? null : pathname))}
-              className="flex h-10 w-10 items-center justify-center text-stone-bg lg:hidden"
+              className="glass-pill flex h-10 w-10 items-center justify-center rounded-full text-ink lg:hidden"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
@@ -162,49 +111,31 @@ export function SiteHeader() {
           <nav
             id="kova-mobile-menu"
             aria-label="Mobile navigation"
-            className="absolute inset-x-0 top-full z-50 border-b border-graphite-line bg-graphite px-4 py-4 shadow-2xl lg:hidden"
+            className="absolute inset-x-0 top-full z-50 border-b border-stone-line bg-white p-6 shadow-2xl lg:hidden"
           >
-            <ul className="flex flex-col divide-y divide-graphite-line">
+            <ul className="flex flex-col divide-y divide-stone-line">
+              <li>
+                <Link href="/" onClick={() => setOpenAtPath(null)} className="block py-4 text-base font-medium text-ink">
+                  Home
+                </Link>
+              </li>
               {siteConfig.nav.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpenAtPath(null)}
-                    className="block py-3 text-sm font-medium text-stone-bg hover:text-cyan-bright"
-                  >
+                  <Link href={item.href} onClick={() => setOpenAtPath(null)} className="block py-4 text-base font-medium text-ink hover:text-cobalt">
                     {item.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link
-                  href="/saved"
-                  onClick={() => setOpenAtPath(null)}
-                  className="block py-3 text-sm font-medium text-stone-bg hover:text-cyan-bright"
-                >
+                <Link href="/saved" onClick={() => setOpenAtPath(null)} className="block py-4 text-base font-medium text-ink">
                   Saved packs ({savedSlugs.length})
                 </Link>
               </li>
               <li>
-                <Link
-                  href={user ? "/account" : "/account/login"}
-                  onClick={() => setOpenAtPath(null)}
-                  className="block py-3 text-sm font-medium text-stone-bg hover:text-cyan-bright"
-                >
+                <Link href={user ? "/account" : "/account/login"} onClick={() => setOpenAtPath(null)} className="block py-4 text-base font-medium text-cobalt">
                   {user ? `Account (${user.name})` : "Sign in / Register"}
                 </Link>
               </li>
-              {user?.role === "admin" ? (
-                <li>
-                  <Link
-                    href="/admin"
-                    onClick={() => setOpenAtPath(null)}
-                    className="block py-3 text-sm font-medium text-cyan-bright"
-                  >
-                    Admin console
-                  </Link>
-                </li>
-              ) : null}
             </ul>
           </nav>
         ) : null}

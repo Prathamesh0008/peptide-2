@@ -58,18 +58,18 @@ export function ResetPasswordClient() {
         Password reset (local outbox)
       </h1>
       {msg ? (
-        <p role="status" className="border border-cyan-deep/30 bg-cyan-deep/5 p-3 text-sm text-ink">
+        <p role="status" className="border border-cyan-deep/30 bg-cyan-deep/5 p-4 text-base text-ink">
           {msg}
         </p>
       ) : null}
       {err ? (
-        <p role="alert" className="border border-red-700/30 bg-red-50 p-3 text-sm text-red-900">
+        <p role="alert" className="border border-red-700/30 bg-red-50 p-4 text-base text-red-900">
           {err}
         </p>
       ) : null}
 
       {!initialToken ? (
-        <form onSubmit={requestReset} className="space-y-3">
+        <form onSubmit={requestReset} className="space-y-4">
           <p className="text-xs text-ink-muted">
             Generates a one-hour reset link saved locally inside <code className="font-mono">storage/outbox/</code>.
           </p>
@@ -82,19 +82,19 @@ export function ResetPasswordClient() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-stone-line bg-stone-bg px-3 py-2.5 text-sm"
+            className="w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
           />
           <button
             type="submit"
             disabled={busy}
-            className="w-full bg-graphite px-4 py-2.5 text-sm font-semibold text-cyan-bright"
+            className="w-full bg-graphite px-4 py-2 text-base font-semibold text-cyan-bright"
           >
             {busy ? "Generating…" : "Send reset preview to outbox"}
           </button>
         </form>
       ) : null}
 
-      <form onSubmit={confirmReset} className="space-y-3 border-t border-stone-line pt-4">
+      <form onSubmit={confirmReset} className="space-y-4 border-t border-stone-line pt-4">
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
           Complete reset with token
         </h2>
@@ -107,7 +107,7 @@ export function ResetPasswordClient() {
             required
             value={token}
             onChange={(e) => setToken(e.target.value)}
-            className="mt-1 w-full border border-stone-line bg-stone-bg px-3 py-2 font-mono text-xs"
+            className="mt-1 w-full border border-stone-line bg-stone-bg px-4 py-2 font-mono text-xs"
           />
         </div>
         <div>
@@ -121,13 +121,13 @@ export function ResetPasswordClient() {
             minLength={8}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="mt-1 w-full border border-stone-line bg-stone-bg px-3 py-2 text-sm"
+            className="mt-1 w-full border border-stone-line bg-stone-bg px-4 py-2 text-base"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="w-full border border-graphite bg-stone-bg px-4 py-2.5 text-sm font-semibold text-ink hover:bg-graphite hover:text-stone-bg"
+          className="w-full border border-graphite bg-stone-bg px-4 py-2 text-base font-semibold text-ink hover:bg-graphite hover:text-stone-bg"
         >
           Update password
         </button>

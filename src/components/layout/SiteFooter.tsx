@@ -3,54 +3,34 @@ import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {
   return (
-    <footer className="dark-surface border-t border-graphite-line bg-graphite text-stone-bg">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="font-display text-lg font-bold tracking-[0.18em] text-stone-bg">
+    <footer className="relative overflow-hidden border-t border-stone-line bg-graphite text-white">
+      <div className="ambient-orb-cobalt pointer-events-none absolute -top-24 left-1/4 h-64 w-64 rounded-full opacity-40" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4 space-y-4">
+            <p className="font-display text-2xl font-bold tracking-widest text-white">
               {siteConfig.wordmark}
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-bg/75">
+            <p className="max-w-sm text-base text-white/75">
               {siteConfig.tagline}
             </p>
-            <p className="mt-4 max-w-sm border-l-2 border-cyan-bright pl-3 text-xs leading-relaxed text-stone-bg/70">
+            <p className="max-w-sm border-l-2 border-cobalt pl-4 text-xs text-white/70">
               {siteConfig.demoDisclaimer}
             </p>
-            <div className="mt-5 space-y-1 text-xs text-stone-bg/70">
-              <p>{siteConfig.contact.emailLabel}: {siteConfig.contact.emailValue}</p>
-              <p>{siteConfig.contact.city}</p>
-              <p>{siteConfig.contact.hours}</p>
-            </div>
-            {(siteConfig.features.showWhatsApp && siteConfig.contact.whatsappUrl) ||
-            (siteConfig.features.showInstagram && siteConfig.contact.instagramUrl) ? (
-              <div className="mt-4 flex gap-4 text-xs text-cyan-bright">
-                {siteConfig.features.showWhatsApp && siteConfig.contact.whatsappUrl ? (
-                  <a href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer">
-                    WhatsApp
-                  </a>
-                ) : null}
-                {siteConfig.features.showInstagram && siteConfig.contact.instagramUrl ? (
-                  <a href={siteConfig.contact.instagramUrl} target="_blank" rel="noreferrer">
-                    Instagram
-                  </a>
-                ) : null}
-              </div>
-            ) : null}
+            <p className="text-xs text-white/60">
+              {siteConfig.contact.emailValue} · {siteConfig.contact.city}
+            </p>
           </div>
-
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             {siteConfig.footerColumns.map((col) => (
-              <div key={col.heading}>
-                <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-cyan-bright">
+              <div key={col.heading} className="space-y-4">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-white/60">
                   {col.heading}
                 </h2>
-                <ul className="mt-4 space-y-2.5 text-sm">
+                <ul className="space-y-2 text-base">
                   {col.links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-stone-bg/75 transition-colors hover:text-stone-bg"
-                      >
+                      <Link href={link.href} className="text-white/80 transition-colors hover:text-white">
                         {link.label}
                       </Link>
                     </li>
@@ -60,19 +40,12 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-graphite-line pt-6 text-xs text-stone-bg/60 sm:flex-row sm:items-center">
-          <p>{siteConfig.legalLabel}. Currency: INR (₹).</p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/account" className="hover:text-stone-bg">
-              Account
-            </Link>
-            <Link href="/admin" className="hover:text-stone-bg">
-              Admin
-            </Link>
-            <Link href="/research-use" className="hover:text-stone-bg">
-              Research-use notice
-            </Link>
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/60 sm:flex-row sm:items-center">
+          <p>{siteConfig.legalLabel} · INR (₹)</p>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/account" className="hover:text-white">Account</Link>
+            <Link href="/admin" className="hover:text-white">Admin</Link>
+            <Link href="/research-use" className="hover:text-white">Research-use notice</Link>
           </div>
         </div>
       </div>

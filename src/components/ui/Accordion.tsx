@@ -32,7 +32,7 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-ink transition-colors hover:text-cyan-deep sm:text-base"
+                className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-ink transition-colors hover:text-cyan-deep sm:text-base"
               >
                 <span>{item.q}</span>
                 {isOpen ? (
@@ -47,7 +47,7 @@ export function Accordion({
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="pb-5 text-sm leading-relaxed text-ink-muted"
+              className="pb-6 text-base leading-relaxed text-ink-muted"
             >
               {item.a}
             </div>

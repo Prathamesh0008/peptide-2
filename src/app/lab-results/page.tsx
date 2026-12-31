@@ -24,10 +24,10 @@ export default async function LabResultsPage({
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-deep">
           Watermarked Sample PDFs
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink sm:text-5xl">
           Lab results & batch index
         </h1>
-        <p className="mt-2 text-sm text-ink-muted">
+        <p className="mt-2 text-base text-ink-muted">
           Every record below is synthetic demonstration data. Available records stream watermarked PDF summaries via <code className="font-mono">pdf-lib</code>; missing records route straight to the request queue.
         </p>
       </div>

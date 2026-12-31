@@ -74,7 +74,7 @@ export function CartPageClient() {
   }, [items, hydrated]);
 
   if (!hydrated) {
-    return <p className="py-10 text-sm text-ink-muted">Loading cart…</p>;
+    return <p className="py-10 text-base text-ink-muted">Loading cart…</p>;
   }
 
   if (items.length === 0) {
@@ -83,12 +83,12 @@ export function CartPageClient() {
         <h2 className="font-display text-2xl font-semibold text-ink">
           Your cart is empty
         </h2>
-        <p className="mt-2 text-sm text-ink-muted">
+        <p className="mt-2 text-base text-ink-muted">
           Add fictional reference packs from the catalogue to check INR volume discounts and run the demo checkout.
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-block bg-graphite px-6 py-3 text-sm font-semibold text-cyan-bright hover:bg-graphite-soft"
+          className="mt-6 inline-block bg-graphite px-6 py-4 text-base font-semibold text-cyan-bright hover:bg-graphite-soft"
         >
           Browse catalogue
         </Link>
@@ -103,7 +103,7 @@ export function CartPageClient() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-8">
         {data?.warnings && data.warnings.length > 0 ? (
-          <div className="border border-amber-700/35 bg-amber-50 p-4 text-sm text-amber-900">
+          <div className="border border-amber-700/35 bg-amber-50 p-4 text-base text-amber-900">
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <ul className="space-y-1">
@@ -120,7 +120,7 @@ export function CartPageClient() {
             const priced = "lineTotalPaise" in line ? line : null;
             const stock = priced ? priced.stockQty : 99;
             return (
-              <div key={line.variantId} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
+              <div key={line.variantId} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-6">
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden border border-stone-line bg-graphite">
                   <Image
                     src={line.imageUrl}
@@ -133,7 +133,7 @@ export function CartPageClient() {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/products/${line.productSlug}`}
-                    className="font-display text-lg font-semibold text-ink hover:text-cyan-deep"
+                    className="font-display text-base font-semibold text-ink hover:text-cyan-deep"
                   >
                     {line.productName}
                   </Link>
@@ -149,7 +149,7 @@ export function CartPageClient() {
                     ) : null}
                   </p>
                   {stock <= 5 && stock > 0 ? (
-                    <p className="mt-1 text-[11px] font-medium text-amber-700">
+                    <p className="mt-1 text-xs font-medium text-amber-700">
                       Only {stock} left in stock
                     </p>
                   ) : null}
@@ -164,7 +164,7 @@ export function CartPageClient() {
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
-                    <span className="min-w-[2.25rem] text-center text-sm font-semibold tabular-nums">
+                    <span className="min-w-[2.25rem] text-center text-base font-semibold tabular-nums">
                       {line.qty}
                     </span>
                     <button
@@ -176,8 +176,8 @@ export function CartPageClient() {
                       <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-display text-lg font-semibold tabular-nums text-ink">
+                  <div className="flex items-center gap-4">
+                    <span className="font-display text-base font-semibold tabular-nums text-ink">
                       {formatInr(
                         priced ? priced.lineTotalPaise : line.unitPricePaise * line.qty
                       )}
@@ -186,7 +186,7 @@ export function CartPageClient() {
                       type="button"
                       onClick={() => removeItem(line.variantId)}
                       aria-label={`Remove ${line.productName}`}
-                      className="p-1.5 text-ink-muted hover:text-red-700"
+                      className="p-2 text-ink-muted hover:text-red-700"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -204,7 +204,7 @@ export function CartPageClient() {
             Order Summary {loading ? "(updating…)" : ""}
           </h2>
           {totals ? (
-            <dl className="mt-4 space-y-2.5 text-sm">
+            <dl className="mt-4 space-y-2.5 text-base">
               <div className="flex justify-between">
                 <dt className="text-ink-muted">Units</dt>
                 <dd className="font-medium tabular-nums">{totals.unitCount}</dd>
@@ -231,9 +231,9 @@ export function CartPageClient() {
                 <dt>Included sample GST (18%)</dt>
                 <dd className="tabular-nums">{formatInr(totals.taxIncludedPaise)}</dd>
               </div>
-              <div className="flex justify-between border-t border-stone-line pt-3 text-base font-semibold text-ink">
+              <div className="flex justify-between border-t border-stone-line pt-4 text-base font-semibold text-ink">
                 <dt>Estimated Total</dt>
-                <dd className="font-display text-xl tabular-nums">
+                <dd className="font-display text-2xl tabular-nums">
                   {formatInr(totals.totalPaise)}
                 </dd>
               </div>
@@ -247,11 +247,11 @@ export function CartPageClient() {
 
           <Link
             href="/checkout"
-            className="mt-6 block w-full bg-graphite px-5 py-3 text-center text-sm font-semibold text-cyan-bright transition-colors hover:bg-graphite-soft"
+            className="mt-6 block w-full bg-graphite px-6 py-4 text-center text-base font-semibold text-cyan-bright transition-colors hover:bg-graphite-soft"
           >
             Proceed to demo checkout
           </Link>
-          <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-4 text-xs leading-relaxed text-ink-muted">
             No real payment card details are collected. Checkout runs locally with atomic stock checks.
           </p>
         </div>

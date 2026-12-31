@@ -19,55 +19,38 @@ export default function HomePage() {
     <div>
       <HeroSection />
 
-      {/* Featured packs — pulled up gently so first row peeks into laptop viewport */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-deep">
+          <div className="space-y-2">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">
               Featured Packs · Inline Variants
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Select a pack size, check stock, add direct
             </h2>
           </div>
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-cyan-deep"
-          >
-            <span>Browse all 14 demo packs</span>
+          <Link href="/shop" className="inline-flex items-center gap-2 text-base font-semibold text-ink underline underline-offset-4 hover:text-cobalt">
+            <span>Browse all 14 packs</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
 
-        {/* Asymmetric collections strip */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/collections/${cat.slug}`}
-              className="group flex flex-col justify-between border border-stone-line bg-white p-5 transition-colors hover:border-graphite"
-            >
+            <Link key={cat.id} href={`/collections/${cat.slug}`} className="glass-card flex flex-col justify-between gap-6 rounded-2xl p-6 transition-all hover:border-cobalt">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-cyan-deep">
-                  {cat.code}
-                </span>
-                <span className="font-mono text-[11px] text-ink-muted tabular-nums">
-                  {cat.productCount} items
-                </span>
+                <span className="font-mono text-xs font-bold text-cobalt">{cat.code}</span>
+                <span className="font-mono text-xs text-ink-muted tabular-nums">{cat.productCount} items</span>
               </div>
-              <div className="mt-5">
-                <h3 className="font-display text-lg font-semibold text-ink group-hover:text-cyan-deep">
-                  {cat.name}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  {cat.description}
-                </p>
+              <div className="space-y-2">
+                <h3 className="font-display text-2xl font-bold text-ink">{cat.name}</h3>
+                <p className="text-base text-ink-muted">{cat.description}</p>
               </div>
             </Link>
           ))}
@@ -77,23 +60,15 @@ export default function HomePage() {
       <QualityStory />
       <SupportTabs />
 
-      {/* Grouped FAQs */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-deep">
-            Grouped FAQs
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">
-            Questions about orders, PDFs and access
-          </h2>
+        <div className="space-y-2">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">Grouped FAQs</p>
+          <h2 className="font-display text-2xl font-bold text-ink">Questions about orders, PDFs and access</h2>
         </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
           {faqGroups.map((group) => (
-            <div key={group.id}>
-              <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                {group.label}
-              </h3>
+            <div key={group.id} className="space-y-4">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-ink-muted">{group.label}</h3>
               <Accordion items={group.items} idPrefix={`home-${group.id}`} />
             </div>
           ))}
