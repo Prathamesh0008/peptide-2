@@ -36,22 +36,26 @@ export default async function ShopPage({
   const categories = getCategories();
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Breadcrumbs items={[{ label: "Shop" }]} />
-      <div className="mb-8 max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-deep">
-          Demo Catalogue · INR
-        </p>
-        <h1 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink sm:text-5xl">
-          All reference packs
-        </h1>
-        <p className="mt-2 text-base text-ink-muted">
-          Filter by collection, stock status or search by SKU and lot code. Switch pack sizes directly on each card.
-        </p>
-      </div>
-      <Suspense fallback={<p className="text-base text-ink-muted">Loading catalogue…</p>}>
-        <CatalogueBrowser products={products} categories={categories} />
-      </Suspense>
-    </section>
+    <div className="bg-stone-bg">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mb-8 space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Breadcrumbs items={[{ label: "Products" }]} />
+            <span className="rounded-full bg-ice px-2 py-1 font-mono text-xs font-semibold text-cobalt tabular-nums">
+              {products.length} Packs
+            </span>
+          </div>
+          <h1 className="font-display text-5xl font-bold tracking-tight text-graphite">
+            Products
+          </h1>
+          <p className="max-w-2xl text-base text-ink-muted">
+            Analytical reference packs with live stock counts and per-batch sample documentation. Switch pack sizes directly on any card.
+          </p>
+        </div>
+        <Suspense fallback={<p className="text-base text-ink-muted">Loading catalogue…</p>}>
+          <CatalogueBrowser products={products} categories={categories} />
+        </Suspense>
+      </section>
+    </div>
   );
 }

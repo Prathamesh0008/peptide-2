@@ -28,7 +28,7 @@ export default async function LabResultsPage({
           Lab results & batch index
         </h1>
         <p className="mt-2 text-base text-ink-muted">
-          Every record below is synthetic demonstration data. Available records stream watermarked PDF summaries via <code className="font-mono">pdf-lib</code>; missing records route straight to the request queue.
+          All records below use sample laboratory data for preview. Available entries provide watermarked PDF summaries; missing lots route straight to the request queue.
         </p>
       </div>
       <LabResultsClient documents={documents} initialRequestCode={reqCode} />

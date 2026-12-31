@@ -1,115 +1,84 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { homeContent } from "@/content/site-content";
-import { MOTION, ScrollTrigger, gsap, useGSAP, usePrefersReducedMotion } from "@/lib/motion";
 
+/* Deep midnight-navy process showcase card with cobalt pill tabs matching retralabs.in */
 export function QualityStory() {
-  const containerRef = useRef<HTMLElement | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReduced = usePrefersReducedMotion();
   const steps = homeContent.qualitySteps;
-
-  useGSAP(
-    () => {
-      if (prefersReduced) return;
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-quality-step]");
-        cards.forEach((card, idx) => {
-          ScrollTrigger.create({
-            trigger: card,
-            start: "top 62%",
-            end: "bottom 42%",
-            onEnter: () => setActiveIndex(idx),
-            onEnterBack: () => setActiveIndex(idx),
-          });
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: containerRef, dependencies: [prefersReduced] }
-  );
-
+  const [activeIndex, setActiveIndex] = useState(0);
   const current = steps[activeIndex] ?? steps[0]!;
 
   return (
-    <section ref={containerRef} className="relative overflow-hidden border-y border-stone-line bg-stone-panel py-16 lg:py-24">
-      <div className="ambient-orb-ice pointer-events-none absolute -left-24 top-16 h-96 w-96 rounded-full" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-4">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt">
-            Three-Step Quality Story
-          </p>
-          <h2 className="font-display text-5xl font-bold tracking-tight text-ink">
-            From pack label to tracked delivery.
-          </h2>
-          <p className="text-base text-ink-muted">
-            Every step reads directly from this app&apos;s SQLite database—keeping variant stock, watermarked PDF states and order events aligned.
-          </p>
-        </div>
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-3xl bg-graphite p-8 text-white shadow-2xl lg:p-16">
+        <div className="ambient-orb-cobalt pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-45" aria-hidden="true" />
+        <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-6">
+            <div className="space-y-2">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-bright">
+                Workflow Standards
+              </p>
+              <h2 className="font-display text-5xl font-bold text-white">
+                How every pack moves through verification.
+              </h2>
+            </div>
 
-        <div className="mt-12 hidden lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-6">
-            {steps.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={item.step}
-                  type="button"
-                  data-quality-step={idx}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`block w-full rounded-2xl p-6 text-left transition-all ${
-                    isActive ? "glass-surface border-cobalt" : "border border-transparent hover:bg-white/40"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-cobalt">
-                      Step {item.step}
-                    </span>
-                    <span className="font-mono text-xs text-ink-muted">{item.metricValue}</span>
-                  </div>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-ink">{item.title}</h3>
-                  <p className="mt-2 text-base text-ink-muted">{item.summary}</p>
-                </button>
-              );
-            })}
-          </div>
-          <div className="lg:col-span-6">
-            <div className="glass-surface sticky top-24 rounded-3xl p-4">
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white">
-                {steps.map((item, idx) => (
-                  <div
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Verification steps">
+              {steps.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
                     key={item.step}
-                    className={`absolute inset-0 transition-opacity ${idx === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"}`}
-                    style={{ transitionDuration: prefersReduced ? "0ms" : `${MOTION.revealDuration * 1000}ms` }}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+                      isActive
+                        ? "bg-cobalt text-white"
+                        : "border border-white/20 bg-white/5 text-white/75 hover:border-white/40 hover:text-white"
+                    }`}
                   >
-                    <Image src={item.image} alt={item.imageAlt} fill sizes="520px" className="object-cover" />
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 flex items-center justify-between px-2 text-xs font-semibold">
-                <span className="uppercase tracking-widest text-ink-muted">{current.metricLabel}</span>
-                <span className="font-mono text-cobalt">{current.metricValue}</span>
+                    {item.step} {item.title.split(" ")[0]}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-start gap-6 border-t border-white/15 pt-8">
+              <span className="font-display text-5xl font-bold text-cobalt tabular-nums">
+                {current.step}
+              </span>
+              <div className="space-y-2">
+                <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+                  {current.title}
+                </h3>
+                <p className="text-base text-white/80">{current.summary}</p>
+                <p className="text-xs text-white/60">{current.detail}</p>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:hidden">
-          {steps.map((item) => (
-            <article key={item.step} className="glass-card overflow-hidden rounded-2xl">
-              <div className="relative aspect-[4/3] w-full">
-                <Image src={item.image} alt={item.imageAlt} fill sizes="100vw" className="object-cover" />
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-2 backdrop-blur-md">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-graphite-soft">
+                <Image
+                  src={`${current.image}?v=3`}
+                  unoptimized
+                  alt={current.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="object-cover"
+                />
               </div>
-              <div className="space-y-2 p-6">
-                <p className="font-mono text-xs font-bold text-cobalt">Step {item.step}</p>
-                <h3 className="font-display text-2xl font-bold text-ink">{item.title}</h3>
-                <p className="text-base text-ink-muted">{item.summary}</p>
+              <div className="flex items-center justify-between px-4 py-4 font-mono text-xs">
+                <span className="uppercase tracking-widest text-white/60">{current.metricLabel}</span>
+                <span className="font-semibold text-cyan-bright">{current.metricValue}</span>
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

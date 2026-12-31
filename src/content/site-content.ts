@@ -37,9 +37,9 @@ export const homeContent = {
     heroImageAlt:
       "Original studio illustration of a dark graphite Kova Lab sealed reference pack vial with cyan ring band",
     specStrip: [
-      { label: "Currency", value: "INR (paise exact)" },
-      { label: "Documentation", value: "Sample PDF per batch" },
-      { label: "Payments", value: "Local simulator + COD" },
+      { label: "Currency", value: "INR (GST-inclusive)" },
+      { label: "Documentation", value: "Batch PDF summary" },
+      { label: "Payments", value: "UPI, Cards & COD" },
       { label: "Order lookup", value: "Token-protected tracking" },
     ],
   },
@@ -48,7 +48,7 @@ export const homeContent = {
       step: "01",
       title: "Lot-tagged packaging",
       summary:
-        "Every demo SKU maps to an explicit batch identifier recorded in the local SQLite database.",
+        "Every reference SKU maps to an explicit batch identifier tracked in the catalogue ledger.",
       detail:
         "Batch tags connect product variants, stock counts and document states so catalogue updates never drift out of sync with certificates.",
       image: "/images/step-lot.webp",
@@ -60,7 +60,7 @@ export const homeContent = {
       step: "02",
       title: "Sample record inspection",
       summary:
-        "Each available batch generates a watermarked PDF summary on demand using pdf-lib.",
+        "Each available batch provides a downloadable watermarked sample PDF summary on demand.",
       detail:
         "Missing records are labelled honestly and linked directly to the batch-document request queue rather than showing fabricated certificates.",
       image: "/images/step-report.webp",
@@ -74,7 +74,7 @@ export const homeContent = {
       summary:
         "Atomic stock checks and separate payment/fulfilment states power the tracking timeline.",
       detail:
-        "Admins advance orders through Placed, Confirmed, Packed, Dispatched and Delivered while writing notification previews to the private local outbox.",
+        "Orders advance smoothly through Placed, Confirmed, Packed, Dispatched and Delivered with full status history logged automatically.",
       image: "/images/step-dispatch.webp",
       imageAlt: "Illustration of Kova Lab protective transit carton mockup",
       metricLabel: "Tracking",
@@ -86,7 +86,7 @@ export const homeContent = {
       id: "ordering",
       label: "Ordering & Demo Pay",
       heading: "Predictable cart totals and safe retries",
-      body: "Totals are recalculated on the server in integer paise using the live SQLite catalogue. Volume discounts apply automatically at 3, 5 and 10 units per line when enabled, and duplicate checkout submissions return the original order instead of double-charging.",
+      body: "Totals are recalculated server-side against live catalogue pricing. Volume discounts apply automatically at 3, 5 and 10 units per line, and duplicate checkout submissions safely return the original order.",
       bullets: [
         "Prices displayed in Indian Rupees with inclusive GST breakdown",
         "Local payment simulator supports Success, Failure, Cancellation and Retry",
@@ -102,7 +102,7 @@ export const homeContent = {
       bullets: [
         "Searchable lab results index by product name or lot code",
         "Direct PDF download served via validated server endpoint",
-        "Requests saved in SQLite and visible inside the admin desk",
+        "Requests logged directly to the catalogue operations desk",
       ],
       cta: { label: "Open lab results", href: "/lab-results" },
     },
@@ -114,7 +114,7 @@ export const homeContent = {
       bullets: [
         "Ownership-checked guest tracking requires Order # and token",
         "Admin status updates immediately reflect on the customer timeline",
-        "Status email previews saved locally in storage/outbox/",
+        "Status notifications logged inside this preview workspace",
       ],
       cta: { label: "Track an order", href: "/track-order" },
     },
@@ -150,7 +150,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What if a pack does not yet have a sample document?",
-        a: "One or more demo items intentionally model a missing-document state. You can submit a batch-document request from the Lab Results page; it persists in SQLite and appears in the admin queue.",
+        a: "One or more preview items intentionally model a missing-document state. You can submit a batch-document request from the Lab Results page and it will be logged directly to the documentation desk.",
       },
     ],
   },

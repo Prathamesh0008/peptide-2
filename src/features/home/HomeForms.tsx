@@ -60,7 +60,7 @@ export function HomeForms() {
           <div className="space-y-2">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-300">Catalogue Digest</p>
             <h2 className="font-display text-2xl font-bold">Batch & pack update notes</h2>
-            <p className="text-base text-white/75">Saved locally in SQLite. No external email sent in demo mode.</p>
+            <p className="text-base text-white/75">Receive batch release notifications and pack availability updates. Preview environment — no external email sent.</p>
           </div>
           <form onSubmit={submitNewsletter} className="space-y-4">
             <input type="email" required value={nlEmail} onChange={(e) => setNlEmail(e.target.value)} placeholder="research@example.com" aria-label="Digest email" className="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-base text-white placeholder:text-white/50" />

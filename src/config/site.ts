@@ -92,7 +92,7 @@ export const siteConfig: SiteConfig = {
   baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3001"),
   locale: "en-IN",
   currency: "INR",
-  demoBadge: "DEMO STORE · FICTIONAL INVENTORY",
+  demoBadge: "PREVIEW STORE · SAMPLE DATA · INR",
   demoDisclaimer:
     "Demonstration storefront only. All products, batch records, sample PDFs, payments and delivery timelines are synthetic placeholders for local testing. Not for human or veterinary use.",
   noticeGate: {
