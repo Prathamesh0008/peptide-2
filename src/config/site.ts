@@ -89,7 +89,7 @@ export const siteConfig: SiteConfig = {
   description:
     "Kova Lab is an independent, fictional demonstration storefront for laboratory research-peptide reference packs in India, priced in INR.",
   port: 3001,
-  baseUrl: process.env.SITE_URL || "http://127.0.0.1:3001",
+  baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3001"),
   locale: "en-IN",
   currency: "INR",
   demoBadge: "DEMO STORE · FICTIONAL INVENTORY",
